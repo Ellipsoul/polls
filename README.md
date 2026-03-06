@@ -1,16 +1,66 @@
-# PollApp
+# Polling App
+
+A modern, responsive Angular web application for creating and participating in polls with real-time results.
+
+## Features
+
+- **Create Polls**: Design custom polls with title, description, and multiple options
+- **Vote**: Participate in polls with single-choice or multiple-choice voting
+- **Real-time Results**: View vote counts and percentages with visual progress bars
+- **Local Storage**: All data persists in your browser's Local Storage
+- **Responsive Design**: Optimized for mobile, tablet, and desktop devices
+- **Clean UI**: Minimalistic, accessible interface with touch-friendly controls
+
+## Tech Stack
+
+- Angular 21.2.1 (Standalone Components)
+- TypeScript
+- SCSS
+- RxJS (BehaviorSubject for reactive updates)
+- Local Storage API
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.1.
 
-## Development server
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18 or higher)
+- npm (v9 or higher)
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development server
 
 To start a local development server, run:
 
 ```bash
-ng serve
+npm start
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+
+## Usage
+
+1. **View Polls**: The home page displays all available polls
+2. **Create a Poll**:
+   - Click "Create New Poll"
+   - Enter a title and optional description
+   - Add at least 2 options
+   - Choose between single-choice or multiple-choice
+   - Submit to create the poll
+3. **Vote on a Poll**:
+   - Click "Vote" on any poll you haven't voted on
+   - Select your choice(s)
+   - Submit your vote
+4. **View Results**:
+   - After voting, view results automatically
+   - Or click "View Results" on polls you've already voted on
+   - See vote counts, percentages, and visual bars
 
 ## Code scaffolding
 
