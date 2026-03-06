@@ -1,0 +1,43 @@
+<div class="poll-results-container">
+  @if (poll) {
+    <div class="header">
+      <h1>{{ poll.title }}</h1>
+      <a routerLink="/" class="btn btn-secondary">Back to Polls</a>
+    </div>
+
+    @if (poll.description) {
+      <p class="poll-description">{{ poll.description }}</p>
+    }
+
+    <div class="results-summary">
+      <p class="total-votes">{{ poll.totalVotes }} {{ poll.totalVotes === 1 ? 'vote' : 'votes' }}</p>
+      @if (userVote) {
+        <p class="user-voted">✓ You voted</p>
+      }
+    </div>
+
+    <div class="results-list">
+      @for (option of poll.options; track option.id) {
+        <div class="result-item" [class.user-selection]="isUserSelection(option.id)">
+          <div class="result-header">
+            <span class="option-text">{{ option.text }}</span>
+            @if (isUserSelection(option.id)) {
+              <span class="selection-badge">Your choice</span>
+            }
+          </div>
+          <div class="result-bar-container">
+            <div class="result-bar" [style.width.%]="getPercentage(option.id)"></div>
+          </div>
+          <div class="result-stats">
+            <span class="vote-count">{{ option.votes }} {{ option.votes === 1 ? 'vote' : 'votes' }}</span>
+            <span class="percentage">{{ getPercentage(option.id).toFixed(1) }}%</span>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="actions">
+      <a routerLink="/" class="btn btn-primary">View All Polls</a>
+    </div>
+  }
+</div>

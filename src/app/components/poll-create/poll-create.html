@@ -1,0 +1,85 @@
+<div class="poll-create-container">
+  <div class="header">
+    <h1>Create New Poll</h1>
+    <a routerLink="/" class="btn btn-secondary">Cancel</a>
+  </div>
+
+  <form (ngSubmit)="createPoll()" class="poll-form">
+    @if (errorMessage) {
+      <div class="error-message">{{ errorMessage }}</div>
+    }
+
+    <div class="form-group">
+      <label for="title">Poll Title *</label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        [(ngModel)]="title"
+        placeholder="Enter poll title"
+        required
+        maxlength="200"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description (Optional)</label>
+      <textarea
+        id="description"
+        name="description"
+        [(ngModel)]="description"
+        placeholder="Add a description for your poll"
+        rows="3"
+        maxlength="500"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Poll Options *</label>
+      <div class="options-list">
+        @for (option of options; track trackByIndex($index); let i = $index) {
+          <div class="option-input">
+            <input
+              type="text"
+              [(ngModel)]="options[i]"
+              [name]="'option-' + i"
+              placeholder="Option {{ i + 1 }}"
+              required
+              maxlength="100"
+            />
+            @if (options.length > 2) {
+              <button
+                type="button"
+                class="btn btn-icon"
+                (click)="removeOption(i)"
+                aria-label="Remove option"
+              >
+                ✕
+              </button>
+            }
+          </div>
+        }
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" (click)="addOption()">
+        + Add Option
+      </button>
+    </div>
+
+    <div class="form-group">
+      <label class="checkbox-label">
+        <input
+          type="checkbox"
+          [(ngModel)]="allowMultiple"
+          name="allowMultiple"
+        />
+        <span>Allow multiple selections</span>
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">
+        Create Poll
+      </button>
+    </div>
+  </form>
+</div>

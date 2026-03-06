@@ -1,0 +1,54 @@
+<div class="poll-vote-container">
+  @if (poll) {
+    <div class="header">
+      <h1>{{ poll.title }}</h1>
+      <a routerLink="/" class="btn btn-secondary">Back to Polls</a>
+    </div>
+
+    @if (poll.description) {
+      <p class="poll-description">{{ poll.description }}</p>
+    }
+
+    @if (errorMessage) {
+      <div class="error-message">{{ errorMessage }}</div>
+    }
+
+    <form (ngSubmit)="submitVote()" class="vote-form">
+      <div class="poll-info">
+        @if (poll.allowMultiple) {
+          <p class="info-text">Select one or more options</p>
+        } @else {
+          <p class="info-text">Select one option</p>
+        }
+      </div>
+
+      <div class="options-list">
+        @for (option of poll.options; track option.id) {
+          <label class="option-label">
+            @if (poll.allowMultiple) {
+              <input
+                type="checkbox"
+                [checked]="isSelected(option.id)"
+                (change)="toggleOption(option.id)"
+              />
+            } @else {
+              <input
+                type="radio"
+                name="poll-option"
+                [checked]="isSelected(option.id)"
+                (change)="toggleOption(option.id)"
+              />
+            }
+            <span class="option-text">{{ option.text }}</span>
+          </label>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg">
+          Submit Vote
+        </button>
+      </div>
+    </form>
+  }
+</div>

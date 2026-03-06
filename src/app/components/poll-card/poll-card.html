@@ -1,0 +1,22 @@
+<div class="poll-card">
+  <div class="poll-card-content">
+    <h3>{{ poll.title }}</h3>
+    @if (poll.description) {
+      <p class="description">{{ poll.description }}</p>
+    }
+    <div class="poll-meta">
+      <span class="vote-count">{{ poll.totalVotes }} {{ poll.totalVotes === 1 ? 'vote' : 'votes' }}</span>
+      <span class="option-count">{{ poll.options.length }} options</span>
+      @if (poll.allowMultiple) {
+        <span class="badge">Multiple choice</span>
+      }
+    </div>
+  </div>
+  <div class="poll-card-actions">
+    @if (hasVoted) {
+      <a [routerLink]="['/poll', poll.id, 'results']" class="btn btn-secondary">View Results</a>
+    } @else {
+      <a [routerLink]="['/poll', poll.id]" class="btn btn-primary">Vote</a>
+    }
+  </div>
+</div>
